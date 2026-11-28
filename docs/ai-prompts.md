@@ -63,3 +63,17 @@ Exact decimal money helper (`src/lib/decimal.ts`), `subscriptions` service (`lis
 ### What you corrected
 
 Removed an unused `Role` import in `SubscriptionDetailClient.tsx` and added UUID validation in `/subscriptions/[id]` before querying Prisma.
+
+## 5. Phase 4 invoice lifecycle, credit notes, and timeline
+
+### Prompt
+
+Continued autonomously into Phase 4 per instructions.
+
+### What you got
+
+`invoiceLifecycle` service (`src/services/invoiceLifecycle.ts`) with row-locked (`FOR UPDATE`) transitions (`DRAFT -> ISSUED -> PAID` and `DRAFT/ISSUED -> VOID`), subscription field snapshots on Issue, locked `PAID` credit-note issuance capped at invoice amount, append-only timeline events in the same transaction, `dueDate` edit clearing alert dismissals, API routes under `/api/invoices/*`, lifecycle/immutability Vitest suite, `/invoices/new`, `/invoices/[id]`, and end-to-end "Mark Invoice Paid" trace in `docs/architecture.md`.
+
+### What you corrected
+
+No fixes required beyond keeping `InvoiceDetailClient` aligned with server-enforced state locks.

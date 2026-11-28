@@ -10,7 +10,11 @@
 
 ## Representative User Action End-to-End ("Mark Invoice Paid")
 
-*(To be traced with exact file paths and functions in Phase 4 once implemented.)*
+1. **UI click:** On `/invoices/[id]`, a `BILLING_ADMIN` clicks **Mark Paid** in `InvoiceDetailClient` (`src/components/InvoiceDetailClient.tsx`), sending `POST /api/invoices/[id]/pay` with `Content-Type: application/json` and the `sb_session` httpOnly cookie.
+2. **Route Handler (`src/app/api/invoices/[id]/pay/route.ts`):** Validates CSRF (`assertSameOrigin`), resolves the session user from PostgreSQL `sessions` (`requireAuth`), validates `[id]` as a UUID with Zod, and calls `markInvoicePaid(actor, id)`.
+3. **Service Layer (`src/services/invoiceLifecycle.ts`):** Checks `canMarkInvoicePaid(actor)` (returns `403` for `ACCOUNT_MANAGER`), opens a Prisma transaction, acquires a row lock (`SELECT id, status FROM invoices WHERE id = $1::uuid FOR UPDATE`) so concurrent requests cannot race, verifies `status === 'ISSUED'` (`409` if `DRAFT`, `PAID`, or `VOID`), updates `status = 'PAID'` and `paid_at = now()`, and inserts an immutable `STATUS_CHANGED` (`ISSUED -> PAID`) event into `invoice_timeline_events` in the same transaction.
+4. **PostgreSQL Safeguards (`0001_init/migration.sql`):** `invoices_immutability_trigger` verifies the transition `ISSUED -> PAID` is legal and permanently blocks any subsequent `UPDATE` or `DELETE` on that `PAID` row; `invoice_timeline_events_append_only_trigger` prevents editing or deleting the audit row.
+5. **Response & Refresh:** Returns `200 { invoice }`; the client refreshes the Server Component view to show `PAID` status and enable the Credit Notes form.
 
 ## What Was Decided Not to Build (and Why)
 
