@@ -77,3 +77,17 @@ Continued autonomously into Phase 4 per instructions.
 ### What you corrected
 
 No fixes required beyond keeping `InvoiceDetailClient` aligned with server-enforced state locks.
+
+## 6. Phase 5 database-backed invoice search, filtering, sorting, and pagination
+
+### Prompt
+
+Continued autonomously into Phase 5 per instructions.
+
+### What you got
+
+`invoiceQueries` service (`src/services/invoiceQueries.ts`) using parameterized PostgreSQL SQL (`COALESCE` over snapshots, `ILIKE` search, `status`/`overdue`/`ownerId` filters, strict sort whitelist with `i.id ASC` tie-breaker, `COUNT(*) OVER()` pagination, and role scoping), `GET /api/invoices`, URL-synced `/invoices` UI, and Vitest query/tie-breaker tests.
+
+### What you corrected
+
+Added `download="receivables.csv"` to the CSV export `<a>` tag in `InvoicesListClient.tsx` to satisfy `@next/next/no-html-link-for-pages`.
