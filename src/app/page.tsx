@@ -1,23 +1,24 @@
-import Link from "next/link";
+import { redirect } from "next/navigation";
+import { AppShell } from "@/components/AppShell";
+import { getSessionUser } from "@/lib/auth";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const user = await getSessionUser();
+  if (!user) {
+    redirect("/login");
+  }
+
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <div className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Subscription Billing</h1>
+    <AppShell user={user}>
+      <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Phase 1 skeleton deployment is live. Database schema, migrations, and health check are
-          active.
+          Signed in as <span className="font-medium text-slate-900">{user.email}</span> (
+          {user.role}). Dashboard metrics and charts will be wired in Phase 7.
         </p>
-        <div className="mt-6 flex items-center gap-4 text-sm">
-          <Link
-            href="/api/health"
-            className="rounded-md bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800"
-          >
-            Check /api/health
-          </Link>
-        </div>
       </div>
-    </main>
+    </AppShell>
   );
 }

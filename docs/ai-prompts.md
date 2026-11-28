@@ -35,3 +35,17 @@ Next.js 15 App Router + TypeScript strict scaffold, Prisma 6 schema, SQL migrati
 ### What you corrected
 
 No code corrections were needed; during verification, `*.tsbuildinfo` and `next-env.d.ts` were added to `.gitignore` so generated TypeScript/Next artifacts are not tracked, and `git status -u` was checked before committing to verify no secrets files are included.
+
+## 3. Live Phase 1 verification and Phases 2–9 execution
+
+### Prompt
+
+Confirmed skeleton deployment on Vercel, supplied the project link, and instructed to run Phases 2–9 continuously without stopping for approval unless blocked, running typecheck, lint, tests, build, doc updates, commit, push, and live deployment verification after each phase (with strict safety limits against touching live DB data or `.env`).
+
+### What you got
+
+Verified `/api/health` on `https://subscription-billing-sunishka.vercel.app` after turning off Vercel Deployment Protection. Completed Phase 2: `bcryptjs` password hashing, DB-backed `sessions` with SHA-256 token hashes, `httpOnly` `SameSite=Lax` cookie (`sb_session`), CSRF protection (`assertSameOrigin` checking `Sec-Fetch-Site`, `Origin`/`Referer` host match, and `application/json`), `permissions` service + unit tests, `/api/auth/*`, `/api/users`, `AppShell`, and `/login`.
+
+### What you corrected
+
+Initial probe of the `.vercel.app` URL hit Vercel SSO login (`sso-api`) because Deployment Protection was enabled on the Vercel project; guided disabling Vercel Authentication so the live URL is publicly reachable.

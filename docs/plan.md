@@ -4,7 +4,7 @@
 
 | Session | Date & Time (IST) | Scope | Status |
 |---|---|---|---|
-| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phase 1 (scaffold, schema, Supabase migration, skeleton commit) | Phase 1 complete |
+| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phase 1 (done) + Phase 2 (auth, CSRF, permissions) | Phase 2 complete |
 
 ## Build Order & Rationale
 
