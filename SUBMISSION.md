@@ -48,7 +48,7 @@ Fill this in and commit it. This is the first file we open.
 
 ## How much time did you actually spend?
 
-~1 hour 50 minutes of active build and verification across Session 1 (tracked from commit timestamps `20:56`–`21:23` and `22:47`–`00:05` IST, excluding the pause while Vercel Deployment Protection was disabled).
+About 4 hours 15 minutes of elapsed time on 28 November 2026 (19:53 to 00:05 IST): planning with Claude, creating and configuring Supabase and Vercel, and the Antigravity build. Build commits run from 21:22 to 00:05.
 
 ## What would you do next, with another 12 hours?
 
