@@ -119,3 +119,17 @@ Continued autonomously into Phase 7 per instructions.
 ### What you corrected
 
 Fixed `$queryRaw` mock signature in `alerts.test.ts` to read `sqlObj.values[0]` from `Prisma.sql` objects rather than tagged-template rest args.
+
+## 9. Phase 8 repeatable seed script and UI loading/error polish
+
+### Prompt
+
+Continued autonomously into Phase 8 per instructions.
+
+### What you got
+
+Idempotent relative-date `prisma/seed.ts` (1 billing admin, 3 account managers, 60 subscriptions across 4 plans including 6 archived, 18 with collaborators, 1 future-start, and 10 without current-period invoices for bulk generation demo, plus invoices across all statuses, 8-week revenue distribution, credit notes, overdue alerts, and matching timeline events), `src/app/loading.tsx`, and `src/app/error.tsx`.
+
+### What you corrected
+
+First seed run hit a transient `P1001` connection drop midway through sequential per-invoice inserts, and trying `DIRECT_URL` (`:5432`) hit session-mode pool exhaustion; an initial interactive transaction also hit its 30s timeout over remote PgBouncer. Refactored `prisma/seed.ts` to run five ordered `createMany({ skipDuplicates: true })` batches using `DATABASE_URL` (`:6543`) with `connect_timeout=30&pool_timeout=30`, and updated `package.json` `db:seed` to `tsx --env-file=.env prisma/seed.ts`.
