@@ -3,6 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { InvoicesListClient } from "@/components/InvoicesListClient";
 import { getSessionUser } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { getOverdueAlertCount } from "@/services/alerts";
 import { parseInvoiceListParams, queryInvoices } from "@/services/invoiceQueries";
 
 export const dynamic = "force-dynamic";
@@ -24,16 +25,17 @@ export default async function InvoicesPage({
   }
 
   const query = parseInvoiceListParams(flat);
-  const [result, owners] = await Promise.all([
+  const [result, owners, alertCount] = await Promise.all([
     queryInvoices(user, query),
     db.user.findMany({
       select: { id: true, name: true },
       orderBy: { name: "asc" },
     }),
+    getOverdueAlertCount(user),
   ]);
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} alertCount={alertCount}>
       <InvoicesListClient
         result={result}
         query={query}

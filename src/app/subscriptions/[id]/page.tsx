@@ -5,6 +5,7 @@ import { SubscriptionDetailClient } from "@/components/SubscriptionDetailClient"
 import { getSessionUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ForbiddenError, NotFoundError } from "@/lib/errors";
+import { getOverdueAlertCount } from "@/services/alerts";
 import { getSubscriptionDetail } from "@/services/subscriptions";
 
 export const dynamic = "force-dynamic";
@@ -43,16 +44,18 @@ export default async function SubscriptionDetailPage({
     throw error;
   }
 
-  const accountManagers =
+  const [accountManagers, alertCount] = await Promise.all([
     user.role === "BILLING_ADMIN"
-      ? await db.user.findMany({
+      ? db.user.findMany({
           select: { id: true, name: true, email: true, role: true },
           orderBy: [{ role: "desc" }, { name: "asc" }],
         })
-      : [];
+      : Promise.resolve([]),
+    getOverdueAlertCount(user),
+  ]);
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} alertCount={alertCount}>
       <SubscriptionDetailClient
         subscription={subscription}
         currentUser={user}

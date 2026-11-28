@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
+import { DashboardClient } from "@/components/DashboardClient";
 import { getSessionUser } from "@/lib/auth";
+import { getOverdueAlertCount } from "@/services/alerts";
+import { getDashboardData } from "@/services/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -10,15 +13,14 @@ export default async function HomePage() {
     redirect("/login");
   }
 
+  const [dashboard, alertCount] = await Promise.all([
+    getDashboardData(user),
+    getOverdueAlertCount(user),
+  ]);
+
   return (
-    <AppShell user={user}>
-      <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Signed in as <span className="font-medium text-slate-900">{user.email}</span> (
-          {user.role}). Dashboard metrics and charts will be wired in Phase 7.
-        </p>
-      </div>
+    <AppShell user={user} alertCount={alertCount}>
+      <DashboardClient data={dashboard} />
     </AppShell>
   );
 }

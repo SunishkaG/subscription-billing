@@ -3,6 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { NewSubscriptionForm } from "@/components/NewSubscriptionForm";
 import { getSessionUser } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { getOverdueAlertCount } from "@/services/alerts";
 
 export const dynamic = "force-dynamic";
 
@@ -12,16 +13,18 @@ export default async function NewSubscriptionPage() {
     redirect("/login");
   }
 
-  const users =
+  const [users, alertCount] = await Promise.all([
     user.role === "BILLING_ADMIN"
-      ? await db.user.findMany({
+      ? db.user.findMany({
           select: { id: true, name: true, email: true, role: true },
           orderBy: [{ role: "desc" }, { name: "asc" }],
         })
-      : [user];
+      : Promise.resolve([user]),
+    getOverdueAlertCount(user),
+  ]);
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} alertCount={alertCount}>
       <NewSubscriptionForm currentUser={user} users={users} />
     </AppShell>
   );

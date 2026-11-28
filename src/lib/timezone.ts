@@ -48,3 +48,43 @@ export function formatDateOnly(date: Date): string {
   const d = String(date.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
+
+export function getMonthBoundsIst(todayIst: string = getTodayIstDateString()): {
+  monthStart: string;
+  nextMonthStart: string;
+} {
+  const [y, m] = todayIst.split("-").map(Number);
+  const year = y ?? 2026;
+  const month = m ?? 1;
+  const monthStart = `${year}-${String(month).padStart(2, "0")}-01`;
+  const nextYear = month === 12 ? year + 1 : year;
+  const nextMonth = month === 12 ? 1 : month + 1;
+  const nextMonthStart = `${nextYear}-${String(nextMonth).padStart(2, "0")}-01`;
+  return { monthStart, nextMonthStart };
+}
+
+/**
+ * Returns the Monday (YYYY-MM-DD) of the week containing `isoDate` (Monday-start weeks).
+ */
+export function getMondayOfWeek(isoDate: string): string {
+  const dt = parseDateOnly(isoDate);
+  const day = dt.getUTCDay(); // 0 = Sun, 1 = Mon, ...
+  const diffToMonday = day === 0 ? -6 : 1 - day;
+  dt.setUTCDate(dt.getUTCDate() + diffToMonday);
+  return formatDateOnly(dt);
+}
+
+/**
+ * Returns the 8 Monday week-start dates ending with the current week's Monday (IST).
+ */
+export function getLast8WeekMondaysIst(todayIst: string = getTodayIstDateString()): string[] {
+  const currentMonday = getMondayOfWeek(todayIst);
+  const base = parseDateOnly(currentMonday);
+  const weeks: string[] = [];
+  for (let i = 7; i >= 0; i -= 1) {
+    const dt = new Date(base.getTime());
+    dt.setUTCDate(dt.getUTCDate() - i * 7);
+    weeks.push(formatDateOnly(dt));
+  }
+  return weeks;
+}

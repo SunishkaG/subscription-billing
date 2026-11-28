@@ -105,3 +105,17 @@ Continued autonomously into Phase 6 per instructions.
 ### What you corrected
 
 No issues encountered.
+
+## 8. Phase 7 dashboard aggregations and overdue alerts
+
+### Prompt
+
+Continued autonomously into Phase 7 per instructions.
+
+### What you got
+
+`dashboard` service (`src/services/dashboard.ts`) computing headline metrics, status/plan breakdowns, and 8-week Monday-start IST revenue buckets in PostgreSQL, `alerts` service (`src/services/alerts.ts`) with active overdue count, admin-only dismiss, and due-date dismissal reset, `recharts` weekly bar chart in `DashboardClient`, `/alerts` page, live nav badge count across all pages, `/api/dashboard`, `/api/alerts`, and Vitest suites for dashboard padding/scoping and alert dismiss + due-date reappearance.
+
+### What you corrected
+
+Fixed `$queryRaw` mock signature in `alerts.test.ts` to read `sqlObj.values[0]` from `Prisma.sql` objects rather than tagged-template rest args.

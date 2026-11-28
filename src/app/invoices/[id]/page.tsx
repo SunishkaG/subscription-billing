@@ -4,6 +4,7 @@ import { AppShell } from "@/components/AppShell";
 import { InvoiceDetailClient } from "@/components/InvoiceDetailClient";
 import { getSessionUser } from "@/lib/auth";
 import { ForbiddenError, NotFoundError } from "@/lib/errors";
+import { getOverdueAlertCount } from "@/services/alerts";
 import { getInvoiceDetail } from "@/services/invoiceLifecycle";
 
 export const dynamic = "force-dynamic";
@@ -42,8 +43,10 @@ export default async function InvoiceDetailPage({
     throw error;
   }
 
+  const alertCount = await getOverdueAlertCount(user);
+
   return (
-    <AppShell user={user}>
+    <AppShell user={user} alertCount={alertCount}>
       <InvoiceDetailClient invoice={invoice} userRole={user.role} />
     </AppShell>
   );

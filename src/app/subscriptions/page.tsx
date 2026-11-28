@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { SubscriptionsListClient } from "@/components/SubscriptionsListClient";
 import { getSessionUser } from "@/lib/auth";
+import { getOverdueAlertCount } from "@/services/alerts";
 import { listSubscriptions } from "@/services/subscriptions";
 
 export const dynamic = "force-dynamic";
@@ -22,10 +23,13 @@ export default async function SubscriptionsPage({
       ? params.status
       : "active";
 
-  const subscriptions = await listSubscriptions(user, { status });
+  const [subscriptions, alertCount] = await Promise.all([
+    listSubscriptions(user, { status }),
+    getOverdueAlertCount(user),
+  ]);
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} alertCount={alertCount}>
       <SubscriptionsListClient
         initialSubscriptions={subscriptions}
         initialStatus={status}
