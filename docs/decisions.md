@@ -39,3 +39,10 @@ one entry must be a decision you later reversed — say what changed your mind.
 - **Chose:** Explicit REST-style `/api/*` Route Handlers for mutations with `httpOnly`, `SameSite=Lax`, `Secure` (in production) session cookies AND server-side `Origin`/`Referer` verification against the request `Host` on all state-changing requests (`POST`, `PATCH`, `PUT`, `DELETE`).
 - **Rejected:** Storing auth tokens in `localStorage` or relying solely on `SameSite=Lax` without `Origin` checks.
 - **Why:** `httpOnly` cookies prevent XSS token theft, `SameSite=Lax` blocks cross-site subresource POSTs, and explicit `Origin`/`Referer` validation blocks CSRF even from same-site subdomains or older browsers while keeping direct `curl` testing of `403` permission checks straightforward.
+
+## Decision 7: Seed Script Execution Strategy (Batching & Connection Pool)
+
+- **Chose (initially):** Sequential per-subscription/per-invoice Prisma calls in `prisma/seed.ts`, and briefly switching to `DIRECT_URL` (`:5432`) inside a single 30s interactive `$transaction`.
+- **Rejected:** Leaving `prisma/seed.ts` as ~400 sequential roundtrips or running a long interactive transaction over Supabase's session-mode `:5432` port.
+- **Later reversed:** Sequential inserts hit a transient `P1001` connection drop midway through seeding, `DIRECT_URL` (`:5432`) hit session-mode connection pool timeouts, and a 30s interactive transaction expired over remote latency. Reversed both choices to run five ordered `createMany({ skipDuplicates: true })` batches directly over pooled `DATABASE_URL` (`:6543`) with `connect_timeout=30&pool_timeout=30`, completing idempotently in seconds.
+- *(Note: Decisions 1–6 above were not reversed during implementation.)*

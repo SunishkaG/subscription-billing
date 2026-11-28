@@ -218,7 +218,7 @@ export function InvoicesListClient({
             <tbody className="divide-y divide-slate-200">
               {result.items.map((inv) => (
                 <tr key={inv.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-medium text-slate-900">
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">
                     <Link href={`/invoices/${inv.id}`} className="hover:underline">
                       {inv.invoiceNumber}
                     </Link>
@@ -241,7 +241,7 @@ export function InvoicesListClient({
                   <td className="px-4 py-3 font-medium text-slate-900">
                     {formatDisplayCurrency(inv.amount)}
                   </td>
-                  <td className="px-4 py-3 text-slate-700">{inv.dueDate}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-slate-700">{inv.dueDate}</td>
                   <td className="px-4 py-3 text-slate-700">{inv.ownerName}</td>
                   <td className="px-4 py-3">
                     <InvoiceStatusBadge status={inv.status} overdue={inv.isOverdue} />

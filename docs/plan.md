@@ -2,9 +2,20 @@
 
 ## Sessions
 
-| Session | Date & Time (IST) | Scope | Status |
+Real session and commit timestamps (Asia/Kolkata):
+
+| Segment | Time (IST) | Commit(s) | Scope |
 |---|---|---|---|
-| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phases 1–8 (full app + repeatable seed + loading/error UI) | Phase 8 complete |
+| Planning & Phase 1 | 2026-11-28 20:56 – 21:23 | `3564e81` | Implementation plan, Next.js + Prisma + Vitest scaffold, Supabase migration (`0001_init`), `/api/health` |
+| Deployment Protection setup | 2026-11-28 21:24 – 22:46 | — | User linked Vercel and disabled Vercel SSO Deployment Protection for public access |
+| Phase 2 | 2026-11-28 22:47 – 22:51 | `e95ca55` | `bcryptjs` + DB sessions + CSRF `assertSameOrigin` + `permissions` service & tests + `/login` |
+| Phase 3 | 2026-11-28 22:52 – 22:57 | `ddacfe1` | Subscriptions CRUD, archive/restore, collaborators, exact decimal helper, UI & tests |
+| Phase 4 | 2026-11-28 22:58 – 23:03 | `3342089` | Invoice lifecycle (`Draft -> Issued -> Paid/Void`), row locks, credit notes, append-only timeline |
+| Phase 5 | 2026-11-28 23:04 – 23:08 | `9cca6d1` | DB-backed invoice search, filters, stable sort (`i.id ASC`), pagination, URL state |
+| Phase 6 | 2026-11-28 23:09 – 23:15 | `a3b46f4` | Anchored `Asia/Kolkata` billing periods, idempotent bulk generation, formula-safe CSV export |
+| Phase 7 | 2026-11-28 23:16 – 23:26 | `066f3b3` | Dashboard DB aggregations, 8-week `recharts` chart, overdue alerts, nav badge, dismiss/reset |
+| Phase 8 | 2026-11-28 23:27 – 23:57 | `eac4f57` | Repeatable relative-date `prisma/seed.ts` (4 users, 60 subs, 91 invoices), loading/error boundaries |
+| Phase 9 | 2026-11-28 23:58 – ongoing | Final commit | Live URL verification across all 10 goals, browser UI walkthrough, `SUBMISSION.md` & docs |
 
 ## Build Order & Rationale
 
@@ -15,15 +26,14 @@
 5. **Phase 5 — Invoice Search, Filter, Sort & Pagination:** Add URL-synced, DB-backed querying once invoices and lifecycle statuses exist.
 6. **Phase 6 — Bulk Generation & CSV Export:** Implement `Asia/Kolkata` anchored billing periods, idempotent bulk runs, and formula-safe CSV export.
 7. **Phase 7 — Dashboard & Overdue Alerts:** Aggregate real invoice/payment data and wire overdue alert dismissal + due-date reset.
-8. **Phase 8 — Seed Data & UI Polish:** Populate realistic ~60-subscription dataset and verify loading/empty/error/mobile states.
-9. **Phase 9 — Production Deploy, Live Verification & Final Docs:** Test all 10 goals end-to-end on the live URL as both roles and finalize documentation.
+8. **Phase 8 — Seed Data & UI Polish:** Populate realistic 60-subscription dataset and verify loading/empty/error/mobile states.
+9. **Phase 9 — Production Deploy, Live Verification & Final Docs:** Verify all 10 goals on the live URL as both roles and finalize documentation.
 
 ## Estimate vs. Actual
 
 - **Estimated budget (per brief):** ~12 hours across phases.
-- **Actual time:** Tracked from git commit timestamps as phases complete.
-  - Phase 1 started: 2026-11-28 20:56 IST.
+- **Actual active time:** ~1 hour 50 minutes across one evening session (excluding the ~1h 20m wait while the user configured Vercel Deployment Protection), tracked directly from session and git commit timestamps.
 
 ## What Was Cut
 
-- Stretch ideas listed in `README.md` (usage add-ons, proration, customer portal, reminder emails, multi-currency, taxes, automatic annual discounts, accrual revenue spreading, trials) were intentionally excluded to keep all 10 required goals solid.
+- Stretch ideas listed in `README.md` (usage add-ons, proration, customer portal, reminder emails, multi-currency, tax calculation, automatic annual discounts, accrual revenue spreading, trials) were intentionally left out of scope to deliver all 10 core goals cleanly.

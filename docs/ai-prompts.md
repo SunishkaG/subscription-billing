@@ -133,3 +133,17 @@ Idempotent relative-date `prisma/seed.ts` (1 billing admin, 3 account managers, 
 ### What you corrected
 
 First seed run hit a transient `P1001` connection drop midway through sequential per-invoice inserts, and trying `DIRECT_URL` (`:5432`) hit session-mode pool exhaustion; an initial interactive transaction also hit its 30s timeout over remote PgBouncer. Refactored `prisma/seed.ts` to run five ordered `createMany({ skipDuplicates: true })` batches using `DATABASE_URL` (`:6543`) with `connect_timeout=30&pool_timeout=30`, and updated `package.json` `db:seed` to `tsx --env-file=.env prisma/seed.ts`.
+
+## 10. Phase 9 live verification and final documentation
+
+### Prompt
+
+Continued autonomously into Phase 9 per instructions.
+
+### What you got
+
+End-to-end HTTP verification script run against `https://subscription-billing-sunishka.vercel.app` (both `BILLING_ADMIN` and `ACCOUNT_MANAGER` logins, dashboard aggregations, scoped subscriptions, invoice search/timeline, CSV export, overdue alerts, and 12 direct `403` authorization/CSRF checks), browser UI verification via subagent, and completed `docs/*.md` and `SUBMISSION.md`.
+
+### What you corrected
+
+Live browser verification caught narrow-viewport text wrapping on `Days Overdue` badges in `AlertsClient.tsx` and invoice numbers/due dates in `InvoicesListClient.tsx`; added `whitespace-nowrap` to keep table badges and dates single-line inside horizontal scroll containers.

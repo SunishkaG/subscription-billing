@@ -92,9 +92,9 @@ export function AlertsClient({
                   </td>
                   <td className="px-4 py-3 text-slate-700">{alert.planName}</td>
                   <td className="px-4 py-3 text-slate-700">{alert.ownerName}</td>
-                  <td className="px-4 py-3 text-rose-700 font-medium">{alert.dueDate}</td>
-                  <td className="px-4 py-3">
-                    <span className="inline-flex rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-700">
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-rose-700">{alert.dueDate}</td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <span className="inline-flex whitespace-nowrap rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-700">
                       {alert.daysOverdue}d overdue
                     </span>
                   </td>
