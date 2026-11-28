@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.next/
+target/
+__pycache__/
+venv/
+.env
+.env.local
+.env.*.local
+*.env.txt
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
