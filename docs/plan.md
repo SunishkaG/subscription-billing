@@ -4,7 +4,7 @@
 
 | Session | Date & Time (IST) | Scope | Status |
 |---|---|---|---|
-| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phase 1 (done) + Phase 2 (auth, CSRF, permissions) | Phase 2 complete |
+| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phases 1–3 (auth, permissions, subscriptions, collaborators) | Phase 3 complete |
 
 ## Build Order & Rationale
 

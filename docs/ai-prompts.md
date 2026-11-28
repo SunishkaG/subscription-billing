@@ -49,3 +49,17 @@ Verified `/api/health` on `https://subscription-billing-sunishka.vercel.app` aft
 ### What you corrected
 
 Initial probe of the `.vercel.app` URL hit Vercel SSO login (`sso-api`) because Deployment Protection was enabled on the Vercel project; guided disabling Vercel Authentication so the live URL is publicly reachable.
+
+## 4. Phase 3 subscriptions, archive/restore, and collaborators
+
+### Prompt
+
+Continued autonomously into Phase 3 per instructions.
+
+### What you got
+
+Exact decimal money helper (`src/lib/decimal.ts`), `subscriptions` service (`listSubscriptions`, `getSubscriptionDetail`, `createSubscription`, `updateSubscription`, `archiveSubscription`, `restoreSubscription`, collaborator add/remove), API routes under `/api/subscriptions/*`, unit tests for money and subscription permission enforcement, and UI routes `/subscriptions`, `/subscriptions/new`, `/subscriptions/[id]`.
+
+### What you corrected
+
+Removed an unused `Role` import in `SubscriptionDetailClient.tsx` and added UUID validation in `/subscriptions/[id]` before querying Prisma.
