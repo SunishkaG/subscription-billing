@@ -4,7 +4,7 @@
 
 | Session | Date & Time (IST) | Scope | Status |
 |---|---|---|---|
-| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phases 1–5 (auth, subscriptions, invoice lifecycle, DB invoice list) | Phase 5 complete |
+| Session 1 | 2026-11-28 20:56 – ongoing | Planning + Phases 1–6 (auth, subscriptions, invoices, search, bulk billing & CSV) | Phase 6 complete |
 
 ## Build Order & Rationale
 

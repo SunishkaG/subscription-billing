@@ -91,3 +91,17 @@ Continued autonomously into Phase 5 per instructions.
 ### What you corrected
 
 Added `download="receivables.csv"` to the CSV export `<a>` tag in `InvoicesListClient.tsx` to satisfy `@next/next/no-html-link-for-pages`.
+
+## 7. Phase 6 bulk invoice generation and receivables CSV export
+
+### Prompt
+
+Continued autonomously into Phase 6 per instructions.
+
+### What you got
+
+`billingPeriods` service (`src/services/billingPeriods.ts`) implementing anchored `Asia/Kolkata` periods with month-end/leap-year clamping and no drift, `bulkBilling` service (`src/services/bulkBilling.ts`) with per-subscription transaction isolation and `FOR UPDATE` duplicate guards, formula-safe CSV helper (`src/lib/csv.ts`), `/api/invoices/bulk-generate`, `/api/invoices/export`, `/bulk-billing` UI, and Vitest suites for billing periods, idempotent bulk runs, and CSV formula injection.
+
+### What you corrected
+
+No issues encountered.
