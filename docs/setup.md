@@ -28,7 +28,7 @@
    npx prisma generate
    ```
 
-4. (Once Phase 8 seed script is added) Seed demo data:
+4. Seed demo data:
    ```bash
    npm run db:seed
    ```

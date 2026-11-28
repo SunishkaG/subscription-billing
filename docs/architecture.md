@@ -1,7 +1,5 @@
 # Architecture
 
-*(Updated incrementally as phases are built. Currently reflects Phase 1 skeleton.)*
-
 ## Moving Pieces & Where Each Runs
 
 - **Browser UI (React / Next.js App Router client & server components):** Renders pages and forms; submits mutations as JSON `fetch` requests to same-origin `/api/*` endpoints.

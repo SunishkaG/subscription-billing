@@ -32,7 +32,7 @@ Real session and commit timestamps (Asia/Kolkata):
 ## Estimate vs. Actual
 
 - **Estimated budget (per brief):** ~12 hours across phases.
-- **Actual active time:** ~1 hour 50 minutes across one evening session (excluding the ~1h 20m wait while the user configured Vercel Deployment Protection), tracked directly from session and git commit timestamps.
+- **Actual time:** About 4 hours 15 minutes of elapsed time on 28 November 2026 (19:53 to 00:05 IST): planning with Claude, creating and configuring Supabase and Vercel, and the Antigravity build. Build commits run from 21:22 to 00:05.
 
 ## What Was Cut
 
